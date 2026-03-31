@@ -1,0 +1,41 @@
+<p-toolbar styleClass="kp-app-bar">
+
+  <ng-template #start>
+    <div class="kp-app-bar__start">
+      <!-- Hamburger: mobile only, hidden on desktop via CSS -->
+      <p-button
+        icon="pi pi-bars"
+        [rounded]="true"
+        [text]="true"
+        severity="secondary"
+        class="kp-app-bar__menu-btn"
+        (onClick)="menuToggle.emit()"
+        aria-label="Toggle menu"
+      />
+    </div>
+  </ng-template>
+
+  <ng-template #end>
+    <div class="kp-app-bar__end">
+      <p-button
+        icon="pi pi-bell"
+        [rounded]="true"
+        [text]="true"
+        severity="secondary"
+        [badge]="notificationCount() > 0 ? notificationCount().toString() : ''"
+        badgeSeverity="danger"
+        (onClick)="notificationClick.emit()"
+        aria-label="Notifications"
+      />
+
+      <p-avatar
+        [label]="userAvatarUrl() ? undefined : userInitials()"
+        [image]="userAvatarUrl()"
+        shape="circle"
+        styleClass="kp-app-bar__avatar"
+        (click)="userClick.emit()"
+      />
+    </div>
+  </ng-template>
+
+</p-toolbar>

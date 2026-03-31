@@ -1,0 +1,57 @@
+$appbar-height: 60px;
+$sidebar-width: 240px;
+$mobile-breakpoint: 768px;
+
+:host {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+}
+
+:host ::ng-deep .kp-app-bar.p-toolbar {
+  background: var(--p-surface-0);
+  border: none;
+  border-bottom: 1px solid var(--p-surface-100);
+  border-radius: 0;
+  padding: 0 16px;
+  height: $appbar-height;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.kp-app-bar {
+  &__start {
+    display: flex;
+    align-items: center;
+  }
+
+  // Hamburger: only visible on mobile
+  &__menu-btn {
+    @media (min-width: #{$mobile-breakpoint + 1px}) {
+      display: none !important;
+    }
+  }
+
+  &__end {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__avatar {
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--p-primary-500) !important;
+    color: #ffffff !important;
+    width: 36px !important;
+    height: 36px !important;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}

@@ -15,7 +15,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@krew-planner/models": ["libs/shared/models/src/index.ts"]
+      "@krew-planner/models": ["libs/shared/models/src/index.ts"],
+      "@krew-planner/theme": ["libs/shared/theme/src/index.ts"],
+      "@krew-planner/ui": ["libs/shared/ui/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

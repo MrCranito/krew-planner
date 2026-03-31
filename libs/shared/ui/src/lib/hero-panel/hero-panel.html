@@ -1,0 +1,39 @@
+<div class="kp-hero-panel">
+
+  <div class="kp-hero-panel__banner">
+    <h2 class="kp-hero-panel__title">{{ title() }}</h2>
+    <p class="kp-hero-panel__subtitle">{{ subtitle() }}</p>
+    <button class="kp-hero-panel__cta" (click)="ctaClick.emit()">
+      {{ ctaLabel() }}
+    </button>
+  </div>
+
+  @if (items().length > 0) {
+    <div class="kp-hero-panel__list">
+      @for (item of items(); track item.title) {
+        <div class="kp-hero-panel__card">
+
+          <div class="kp-hero-panel__card-icon">
+            @if (isPrimeIcon(item.icon)) {
+              <i [ngClass]="item.icon"></i>
+            } @else {
+              <span>{{ item.icon }}</span>
+            }
+          </div>
+
+          <div class="kp-hero-panel__card-body">
+            <p class="kp-hero-panel__card-title">{{ item.title }}</p>
+            @if (item.subtitle) {
+              <p class="kp-hero-panel__card-subtitle">{{ item.subtitle }}</p>
+            }
+            @if (item.tag) {
+              <span class="kp-hero-panel__card-tag">{{ item.tag }}</span>
+            }
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+</div>
