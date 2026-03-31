@@ -1,0 +1,9 @@
+{
+  "name": "krew-planner-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/krew-planner-e2e/src",
+  "implicitDependencies": ["krew-planner"],
+  "// targets": "to see all targets run: nx show project krew-planner-e2e --web",
+  "targets": {}
+}
