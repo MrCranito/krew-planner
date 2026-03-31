@@ -1,0 +1,48 @@
+<!-- Mobile backdrop — closes sidebar when tapped or keyboard-activated outside -->
+@if (open()) {
+  <button
+    class="kp-side-panel__backdrop"
+    (click)="closed.emit()"
+    aria-label="Close menu"
+  ></button>
+}
+
+<aside class="kp-side-panel" [class.kp-side-panel--open]="open()">
+
+  <!-- Brand -->
+  <div class="kp-side-panel__header">
+    <a class="kp-side-panel__brand" [routerLink]="['/']" (click)="closed.emit()">
+      Kr<span class="kp-side-panel__brand-accent">{{ appName().slice(2) }}</span>
+    </a>
+  </div>
+
+  <!-- Navigation sections -->
+  <nav class="kp-side-panel__nav">
+    @for (section of sections(); track $index) {
+      <div class="kp-side-panel__section">
+
+        @if (section.title) {
+          <p class="kp-side-panel__section-title">{{ section.title }}</p>
+        }
+
+        @for (item of section.items; track item.routerLink) {
+          <a
+            class="kp-side-panel__item"
+            [routerLink]="item.routerLink"
+            routerLinkActive="kp-side-panel__item--active"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            (click)="closed.emit()"
+          >
+            <i [class]="item.icon"></i>
+            <span class="kp-side-panel__item-label">{{ item.label }}</span>
+            @if (item.badge) {
+              <p-badge [value]="item.badge" styleClass="kp-side-panel__item-badge" />
+            }
+          </a>
+        }
+
+      </div>
+    }
+  </nav>
+
+</aside>

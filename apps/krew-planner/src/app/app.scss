@@ -1,0 +1,24 @@
+$appbar-height: 60px;
+$sidebar-width: 240px;
+$mobile-breakpoint: 768px;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--p-surface-50);
+}
+
+.kp-main {
+  padding-top: $appbar-height;  // clear the fixed app bar
+  min-height: 100vh;
+  padding-left: $sidebar-width; // clear the fixed sidebar (desktop)
+  box-sizing: border-box;
+
+  @media (max-width: #{$mobile-breakpoint}) {
+    padding-left: 0; // sidebar is an overlay on mobile, not in flow
+  }
+
+  > * {
+    padding: 24px;
+  }
+}

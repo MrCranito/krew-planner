@@ -1,2 +1,23 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<!-- Fixed top bar -->
+<krew-app-bar
+  appName="Krew Planner"
+  userInitials="KW"
+  [notificationCount]="3"
+  (menuToggle)="onMenuToggle()"
+  (notificationClick)="onNotificationClick()"
+  (userClick)="onUserClick()"
+/>
+
+<!-- Fixed side panel (always visible on desktop, drawer on mobile) -->
+<krew-side-panel
+  appName="Krew Planner"
+  [sections]="navSections"
+  [open]="sidebarOpen()"
+  (closed)="sidebarOpen.set(false)"
+/>
+
+<!-- Main content — offset by app bar height + sidebar width -->
+<main class="kp-main">
+  <app-nx-welcome />
+  <router-outlet />
+</main>

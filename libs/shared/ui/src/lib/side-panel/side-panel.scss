@@ -1,0 +1,153 @@
+// Sidebar width token — used here and referenced in consuming app layout
+$sidebar-width: 240px;
+$appbar-height: 60px;
+$mobile-breakpoint: 768px;
+
+:host {
+  display: contents;
+}
+
+// ── Mobile backdrop ──────────────────────────────────────────────────────────
+.kp-side-panel__backdrop {
+  display: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+
+  @media (max-width: #{$mobile-breakpoint}) {
+    display: block;
+    position: fixed;
+    inset: #{$appbar-height} 0 0 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 199;
+  }
+}
+
+// ── Sidebar panel ────────────────────────────────────────────────────────────
+.kp-side-panel {
+  position: fixed;
+  top: $appbar-height;
+  left: 0;
+  bottom: 0;
+  width: $sidebar-width;
+  background: var(--p-surface-0);
+  border-right: 1px solid var(--p-surface-100);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 200;
+
+  // Desktop: always visible, no transition needed
+  @media (min-width: #{$mobile-breakpoint + 1px}) {
+    transform: translateX(0) !important;
+  }
+
+  // Mobile: hidden by default, slides in when .open
+  @media (max-width: #{$mobile-breakpoint}) {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+
+  // ── Brand header ────────────────────────────────────────────────────────────
+  &__header {
+    padding: 0 20px;
+    height: $appbar-height;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--p-surface-100);
+    flex-shrink: 0;
+  }
+
+  &__brand {
+    font-size: 1.375rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--p-surface-950);
+    text-decoration: none;
+
+    &-accent {
+      color: var(--p-primary-500);
+    }
+  }
+
+  // ── Navigation ──────────────────────────────────────────────────────────────
+  &__nav {
+    padding: 12px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__section {
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    & + & {
+      margin-top: 16px;
+    }
+  }
+
+  &__section-title {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--p-surface-400);
+    margin: 0 0 6px 8px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--p-surface-600);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    i {
+      font-size: 1rem;
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    &-label {
+      flex: 1;
+    }
+
+    &-badge {
+      margin-left: auto;
+    }
+
+    &:hover {
+      background: var(--p-surface-50);
+      color: var(--p-surface-950);
+    }
+
+    &--active {
+      background: var(--p-primary-50);
+      color: var(--p-primary-600);
+      font-weight: 700;
+
+      i {
+        color: var(--p-primary-500);
+      }
+
+      &:hover {
+        background: var(--p-primary-100);
+      }
+    }
+  }
+}
